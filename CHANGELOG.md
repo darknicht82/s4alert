@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado semántico alineado con `manifest.json` y `package.json`.
 
+## [0.1.2] — 2026-12-24
+
+### Agregado
+
+- Pie del popup con la versión instalada y botón **Revisar actualización**, que abre GitHub Releases (`https://github.com/darknicht82/s4alert/releases/latest`) en una pestaña nueva. Es un enlace manual del usuario: no usa `fetch`, no agrega permisos ni consulta actualizaciones por su cuenta; la instalación manual no se actualiza sola y la administrada por TI sigue actualizándose vía `update.xml`.
+
 ## [0.1.1] — 2026-12-24
 
 ### Corregido

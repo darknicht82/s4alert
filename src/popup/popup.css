@@ -91,3 +91,8 @@ textarea { resize: vertical; font-family: ui-monospace, Consolas, monospace; fon
 .fields-group legend { font-size: 12px; font-weight: 600; color: #475569; padding: 0 4px; }
 .hint.subtle { color: #64748b; font-size: 11px; margin-top: 3px; }
 pre { background: #0f172a; color: #e2e8f0; border-radius: 6px; padding: 8px; font-size: 11px; max-height: 180px; overflow: auto; white-space: pre-wrap; word-break: break-word; margin: 6px 0; }
+.update-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 10px; font-size: 12px; }
+.update-bar .version { color: #64748b; }
+.update-bar .version strong { color: #253a73; }
+.update-bar .btn { padding: 5px 10px; font-size: 12px; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; }
+.update-note { margin: 4px 2px 0; }

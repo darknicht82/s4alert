@@ -20,7 +20,7 @@ Si tu equipo es corporativo y TI gestiona políticas de Chrome, pide el desplieg
 
 ## Instalación manual paso a paso
 
-1. Abre el enlace oficial de Releases y descarga el archivo `S4Alert-<versión>.zip` (por ejemplo `S4Alert-0.1.1.zip`).
+1. Abre el enlace oficial de Releases y descarga el archivo `S4Alert-<versión>.zip` (por ejemplo `S4Alert-0.1.2.zip`).
 2. Descomprime el ZIP en `C:\` (o en la ubicación fija que prefieras).
    - Clic derecho al ZIP → **Extraer todo…** → elige `C:\` → **Extraer**.
    - El ZIP crea una carpeta `S4Alert`; si extraes en `C:\`, la ruta final será `C:\S4Alert`.
@@ -46,12 +46,14 @@ Si tu equipo es corporativo y TI gestiona políticas de Chrome, pide el desplieg
 - Deja una pestaña del portal abierta mientras quieras monitorear. Si cierras todas las pestañas del portal, no hay sondeo.
 - Con la pestaña del portal visible, S4Alert la refresca automáticamente cada 30 s; en segundo plano sondea cada 2 min.
 - Cuando entra una solicitud nueva o cambia a un estado vigilado, aparece una notificación de Chrome con el botón **Abrir solicitud**.
-- El popup muestra el estado, la última solicitud notificada y la lista de solicitudes vigiladas con filtro y paginación.
+- El popup muestra el estado, la última solicitud notificada y la lista de solicitudes vigiladas con filtro y paginación. Al pie muestra la versión instalada y el botón **Revisar actualización**, que abre GitHub Releases en una pestaña nueva para comparar versiones; la instalación manual no se actualiza sola.
 - Si el portal muestra un filtro o búsqueda activa, el monitoreo se pausa hasta quitarlo para no marcar solicitudes como ausentes.
 - Si la sesión expira, el badge muestra `!`; inicia sesión de nuevo y vuelve a `/requests` para reanudar.
 - Para ver ilustraciones del flujo, del popup y del aviso de Chrome, consulta la sección [Cómo se ve y cómo se usa](https://darknicht82.github.io/s4alert/#como-se-ve) en la página de S4Alert.
 
 ## Cómo actualizar la instalación manual
+
+La instalación manual no se actualiza sola. El popup muestra la versión instalada y el botón **Revisar actualización**, que abre GitHub Releases en una pestaña nueva para comparar con la última versión publicada.
 
 1. Descarga el nuevo `S4Alert-<versión>.zip` desde el mismo enlace de Releases.
 2. Descomprímelo en una carpeta temporal (por ejemplo `C:\Temp`). Se creará una carpeta `S4Alert` con la versión nueva.

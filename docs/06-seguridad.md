@@ -41,6 +41,8 @@ Si en el futuro se requiere difusión al equipo (Teams/Outlook), ver "Punto de e
 
 **No declarados**: `tabs` (no se leen URLs arbitrarias: `tabs.query({url: host})` funciona con host permission), `cookies`, `webRequest`, `history`, `downloads`, `<all_urls>`, `externally_connectable`.
 
+El pie del popup muestra la versión instalada y un enlace manual **Revisar actualización** a GitHub Releases (`https://github.com/darknicht82/s4alert/releases/latest`). Solo abre una pestaña nueva cuando el usuario hace clic; no usa `fetch`, no agrega permisos de host ni envía datos. La extensión no consulta actualizaciones por su cuenta: la actualización automática aplica solo a instalaciones administradas por TI mediante `update.xml`.
+
 ## Manejo de la sesión
 
 - La sesión es la cookie del portal en Chrome; la extensión nunca la ve.

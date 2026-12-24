@@ -37,7 +37,7 @@ No modifica datos en el portal, no usa credenciales propias y no almacena cookie
 
 9. **Notificación.** Cada transición relevante genera una notificación de Chrome con `# de trámite`, nombre, área, fecha/hora, estado, creado por y asignado a (según los campos activos), más un botón `Abrir solicitud`. Si entran más solicitudes que el máximo configurado en un mismo sondeo, el excedente se agrupa en una sola notificación resumen y queda marcado como notificado para no repetirse.
 
-10. **Popup de consulta.** El popup muestra el estado actual, la última lectura, el indicador de solicitudes nuevas notificadas desde la última consulta, la última solicitud notificada con día/hora/enlace, chips de estado clicables, próximos sondeo y refresco visible con cuenta regresiva, la lista paginada y filtrable de solicitudes vigiladas y el acceso a Ajustes y Diagnóstico.
+10. **Popup de consulta.** El popup muestra el estado actual, la última lectura, el indicador de solicitudes nuevas notificadas desde la última consulta, la última solicitud notificada con día/hora/enlace, chips de estado clicables, próximos sondeo y refresco visible con cuenta regresiva, la lista paginada y filtrable de solicitudes vigiladas, el acceso a Ajustes y Diagnóstico, y al pie la versión instalada con el botón **Revisar actualización** (abre GitHub Releases en una pestaña nueva; enlace manual, sin red propia).
 
 11. **Ajustes.** El usuario puede configurar áreas, estados vigilados con checkboxes, filtro por `Asignado a` con buscador, campos visibles en avisos y lista, intervalos de refresco y sondeo, máximo de notificaciones, opciones de sonido/notificaciones y pausa global. Al guardar, las pestañas `/requests` abiertas se refrescan para re-leer la tabla con los criterios nuevos.
 
@@ -128,7 +128,7 @@ No hace falta `npm install`: la extensión usa JavaScript ESM puro sin dependenc
 ## Uso
 
 - **Badge:** azul con el número de avisos sin leer, `!` rojo cuando la sesión expiró y `II` cuando está pausada.
-- **Popup:** estado, última lectura, indicador de nuevas solicitudes notificadas desde la última consulta, última solicitud notificada con enlace, chips de estado clicables, próximos sondeo y refresco visible, lista de solicitudes vigiladas con filtro y paginación, botones **Verificar ahora** y **Pausar/Reanudar**, Ajustes y Diagnóstico.
+- **Popup:** estado, última lectura, indicador de nuevas solicitudes notificadas desde la última consulta, última solicitud notificada con enlace, chips de estado clicables, próximos sondeo y refresco visible, lista de solicitudes vigiladas con filtro y paginación, botones **Verificar ahora** y **Pausar/Reanudar**, Ajustes, Diagnóstico, versión instalada y botón **Revisar actualización**.
 - **Lista:** cada tarjeta muestra los datos de la solicitud y abre el trámite; el botón `Copiar #` copia el `# de trámite`.
 - **Chip del portal:** cuenta regresiva del próximo refresco y botón para pausar el auto-refresco solo en esa pestaña.
 - **Ajustes:** áreas, estados vigilados, filtro por asignado, campos visibles, intervalos, máximo de notificaciones y pausa.

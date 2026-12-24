@@ -652,6 +652,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (changes['s4n:snapshot'] || changes['s4n:health'] || changes['s4n:config'] || changes['s4n:ui']) load(false);
 });
 
+$('appVersion').textContent = chrome.runtime.getManifest().version;
+
 setInterval(() => {
   if (!document.hidden) updateTimers();
 }, 1000);
