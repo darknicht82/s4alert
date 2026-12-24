@@ -74,8 +74,9 @@ async function collectFiles(dir) {
   return out;
 }
 
-export async function zipDirectory(dir, { overrides = {} } = {}) {
+export async function zipDirectory(dir, { overrides = {}, prefix = '' } = {}) {
   const files = await collectFiles(dir);
+  const normalizedPrefix = prefix ? `${prefix.replace(/\/+$/, '')}/` : '';
   const chunks = [];
   const central = [];
   let offset = 0;
@@ -85,7 +86,7 @@ export async function zipDirectory(dir, { overrides = {} } = {}) {
     const override = overrides[rel];
     const content = override == null ? await readFile(full) : Buffer.from(override);
     const info = await stat(full);
-    const name = Buffer.from(rel, 'utf8');
+    const name = Buffer.from(`${normalizedPrefix}${rel}`, 'utf8');
     const data = zlib.deflateRawSync(content, { level: 9 });
     const { time, date } = dosDateTime(info.mtime);
     const crc = crc32(content);

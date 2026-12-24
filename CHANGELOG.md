@@ -25,7 +25,7 @@ Primera versión pública de S4Alert.
 - **Chips de estado clicables** para filtrar la lista por estado, combinables con el buscador de texto.
 - **Próximo sondeo y próximo refresco visible** con hora y cuenta regresiva, actualizados cada segundo.
 - **Buscador en el filtro por asignado a** en Ajustes, sin alterar las marcas seleccionadas.
-- **Empaquetado ZIP** con `npm run pack`: genera `release/descomprimida/S4Alert-<versión>.zip` con `manifest.json`, `src/` e `icons/`.
+- **Empaquetado ZIP** con `npm run pack`: genera `release/descomprimida/S4Alert-<versión>.zip` con una carpeta raíz `S4Alert/` que contiene `manifest.json`, `src/` e `icons/`, para extraer directamente en `C:\` sin dispersar archivos.
 - **Despliegue por política TI** con `npm run pack:ti -- --base-url https://<host>/<ruta>/`: firma un CRX3 (RSA 2048 SHA-256) con `update_url` incrustado y genera en `release/ti/` el `.crx`, `update.xml`, `extension-id.txt` y ejemplos de política. La llave privada queda aislada en `release/llaves/` y nunca se comparte.
 - **Guía de instalación para usuarios finales** en `docs/14-instalacion-usuarios.md` y publicación del ZIP en GitHub Releases.
 - **Página de descarga en GitHub Pages** con enlaces de instalación manual y TI, e ilustraciones del flujo de uso, el popup y el aviso de Chrome con datos de ejemplo.

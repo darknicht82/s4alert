@@ -6,7 +6,7 @@ Carpeta separada para los artefactos de distribución. **No contiene código fue
 release/
 ├─ README.md                         # este índice
 ├─ descomprimida/
-│  └─ S4Alert-<versión>.zip          # instalación manual con "Cargar descomprimida"
+│  └─ S4Alert-<versión>.zip          # instalación manual; contiene la carpeta raíz S4Alert/
 ├─ ti/
 │  ├─ LEEME.md                       # guía operativa corta para TI
 │  ├─ extension-id.txt               # ID de la extensión derivado de la llave

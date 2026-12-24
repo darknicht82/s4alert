@@ -21,18 +21,19 @@ Si tu equipo es corporativo y TI gestiona políticas de Chrome, pide el desplieg
 ## Instalación manual paso a paso
 
 1. Abre el enlace oficial de Releases y descarga el archivo `S4Alert-<versión>.zip` (por ejemplo `S4Alert-0.1.0.zip`).
-2. Descomprime el ZIP en una carpeta fija, por ejemplo `C:\S4Alert`.
-   - Clic derecho al ZIP → **Extraer todo…** → elige `C:\S4Alert` → **Extraer**.
+2. Descomprime el ZIP en `C:\` (o en la ubicación fija que prefieras).
+   - Clic derecho al ZIP → **Extraer todo…** → elige `C:\` → **Extraer**.
+   - El ZIP crea una carpeta `S4Alert`; si extraes en `C:\`, la ruta final será `C:\S4Alert`.
    - No ejecutes ni abras la extensión desde dentro del ZIP.
-3. Abre la carpeta descomprimida y confirma que adentro se vean directamente:
+3. Abre la carpeta `S4Alert` y confirma que adentro se vean directamente:
    - `manifest.json`
    - la carpeta `src`
    - la carpeta `icons`
-   - Si ves otra carpeta antes de `manifest.json`, entra a ella: esa es la carpeta correcta.
+   - Esa carpeta `S4Alert` es la que se carga en Chrome y la que conviene conservar en una ruta fija.
 4. En Chrome, escribe en la barra de direcciones: `chrome://extensions` y pulsa Enter.
 5. Activa el interruptor **Modo de desarrollador** (arriba a la derecha).
 6. Pulsa **Cargar descomprimida** (aparece al activar el modo desarrollador).
-7. Selecciona la carpeta que contiene `manifest.json` (por ejemplo `C:\S4Alert\S4Alert-0.1.0`) y confirma.
+7. Selecciona la carpeta `S4Alert` que contiene `manifest.json` (por ejemplo `C:\S4Alert`) y confirma.
 8. Fija el icono: pulsa el icono de piezas de rompecabezas de Chrome y luego el pin junto a **S4Alert**.
 9. Abre el portal, inicia sesión y deja abierta la pestaña `/requests`.
 10. Pulsa el icono de S4Alert en la barra de Chrome.
@@ -53,9 +54,10 @@ Si tu equipo es corporativo y TI gestiona políticas de Chrome, pide el desplieg
 ## Cómo actualizar la instalación manual
 
 1. Descarga el nuevo `S4Alert-<versión>.zip` desde el mismo enlace de Releases.
-2. Descomprímelo y reemplaza el contenido de la carpeta fija donde instalaste S4Alert (por ejemplo `C:\S4Alert`).
-3. Abre `chrome://extensions` y pulsa el icono de recargar en la tarjeta de S4Alert.
-4. Tus ajustes y el historial se conservan.
+2. Descomprímelo en una carpeta temporal (por ejemplo `C:\Temp`). Se creará una carpeta `S4Alert` con la versión nueva.
+3. Copia `manifest.json`, `src` e `icons` de esa carpeta nueva dentro de tu carpeta fija `C:\S4Alert`, reemplazando los archivos anteriores. Conserva el mismo nombre y ruta de carpeta (`C:\S4Alert`) para que Chrome siga cargando la extensión y no haya que seleccionarla de nuevo.
+4. Abre `chrome://extensions` y pulsa el icono de recargar en la tarjeta de S4Alert.
+5. Tus ajustes y el historial se conservan.
 
 Si la instalación es administrada por TI, Chrome actualiza la extensión automáticamente; no hay que descargar ni reemplazar nada.
 
@@ -63,7 +65,7 @@ Si la instalación es administrada por TI, Chrome actualiza la extensión autom�
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| Chrome dice que falta el manifiesto o no muestra archivos al elegir carpeta | Se seleccionó el ZIP o una carpeta que no contiene `manifest.json` | Selecciona la carpeta que contiene directamente `manifest.json`, `src` e `icons` |
+| Chrome dice que falta el manifiesto o no muestra archivos al elegir carpeta | Se seleccionó el ZIP o una carpeta que no contiene `manifest.json` | Selecciona la carpeta `S4Alert` que contiene directamente `manifest.json`, `src` e `icons` |
 | No aparece la opción **Cargar descomprimida** | Modo de desarrollador desactivado | Activa **Modo de desarrollador** en `chrome://extensions` |
 | El administrador bloquea el modo de desarrollador | Política corporativa de Chrome | Pide a TI la instalación por política (ver [docs/13-despliegue-ti.md](13-despliegue-ti.md)) |
 | Chrome muestra un aviso de extensiones en modo desarrollador al reiniciar | Comportamiento normal de Chrome para extensiones no administradas | Mantén/habilita S4Alert; si molesta, usa la instalación administrada por TI |

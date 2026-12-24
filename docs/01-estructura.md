@@ -73,7 +73,7 @@ Regla: `core/` y `shared/` nunca importan desde `background/`, `content/` ni `po
 
 ## Entregables (`release/`)
 
-- **`release/descomprimida/`**: ZIP con `manifest.json`, `src/` e `icons/` en la raíz; se descomprime en una carpeta fija y se instala con "Cargar descomprimida".
+- **`release/descomprimida/`**: ZIP con una carpeta raíz `S4Alert/` que contiene `manifest.json`, `src/` e `icons/`; se descomprime en `C:\` (o en una carpeta fija) y se instala con "Cargar descomprimida" seleccionando `S4Alert`.
 - **`release/ti/`**: `.crx` firmado (CRX3), `update.xml`, `extension-id.txt` y ejemplos de política (`ExtensionSettings.json`, `ExtensionInstallForcelist.txt`) para despliegue por TI en OU/grupos autorizados.
 - **`release/llaves/`**: llave privada RSA que firma el CRX y su llave pública; **privado**, no se comparte ni se sube. El ID de extensión se deriva de la llave pública.
 - Nada de `release/` se edita a mano: se regenera con `npm run pack` o `npm run pack:ti -- --base-url https://...` (ver [13-despliegue-ti.md](13-despliegue-ti.md)). `dist/` sigue siendo la carpeta de desarrollo para "Cargar descomprimida".

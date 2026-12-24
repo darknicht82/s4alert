@@ -15,9 +15,9 @@ for (const rel of required) {
   if (!existsSync(path.join(dist, rel))) throw new Error(`Falta ${rel} en dist`);
 }
 
-const { buffer: zip, count } = await zipDirectory(dist);
+const { buffer: zip, count } = await zipDirectory(dist, { prefix: 'S4Alert/' });
 await mkdir(outDir, { recursive: true });
 const zipPath = path.join(outDir, `S4Alert-${manifest.version}.zip`);
 await writeFile(zipPath, zip);
 
-console.log(`ZIP listo: ${zipPath} (${count} archivos, ${(zip.length / 1024).toFixed(1)} KB)`);
+console.log(`ZIP listo: ${zipPath} (${count} archivos en S4Alert/, ${(zip.length / 1024).toFixed(1)} KB)`);

@@ -151,7 +151,7 @@ No hay paso de compilación: se edita `src/`, se regenera `dist/` con `npm run b
 npm run pack
 ```
 
-Regenera `dist/` y crea `release/descomprimida/S4Alert-<versión>.zip` con `manifest.json`, `src/` e `icons/` en la raíz. Para instalarlo en otro equipo, descomprímelo en una carpeta fija, activa Modo de desarrollador en `chrome://extensions` y usa **Cargar descomprimida**.
+Regenera `dist/` y crea `release/descomprimida/S4Alert-<versión>.zip` con una carpeta raíz `S4Alert/` que contiene `manifest.json`, `src/` e `icons/`. Para instalarlo en otro equipo, descomprímelo en `C:\` (se crea `C:\S4Alert`), activa Modo de desarrollador en `chrome://extensions` y usa **Cargar descomprimida** seleccionando `C:\S4Alert`.
 
 ### Política TI (CRX3 + `update.xml`)
 
