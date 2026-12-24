@@ -20,7 +20,7 @@ Si tu equipo es corporativo y TI gestiona políticas de Chrome, pide el desplieg
 
 ## Instalación manual paso a paso
 
-1. Abre el enlace oficial de Releases y descarga el archivo `S4Alert-<versión>.zip` (por ejemplo `S4Alert-0.1.0.zip`).
+1. Abre el enlace oficial de Releases y descarga el archivo `S4Alert-<versión>.zip` (por ejemplo `S4Alert-0.1.1.zip`).
 2. Descomprime el ZIP en `C:\` (o en la ubicación fija que prefieras).
    - Clic derecho al ZIP → **Extraer todo…** → elige `C:\` → **Extraer**.
    - El ZIP crea una carpeta `S4Alert`; si extraes en `C:\`, la ruta final será `C:\S4Alert`.
@@ -73,6 +73,7 @@ Si la instalación es administrada por TI, Chrome actualiza la extensión autom�
 | El popup dice que hay filtro activo en el portal | La tabla del portal tiene filtro o búsqueda aplicada | Quita el filtro/búsqueda del portal; el siguiente sondeo se reanuda y solo avisa lo nuevo real |
 | No aparecen solicitudes vigiladas | Área o estados incorrectos en Ajustes, o no hay coincidencias | Revisa **Ajustes** y **Diagnóstico** en el popup |
 | El badge muestra `!` | Sesión del portal expirada | Inicia sesión en el portal y vuelve a `/requests` |
+| Al abrir una solicitud desde la notificación aparece `404 NOT FOUND` | Versión anterior que reconstruía `/requests/{# de trámite visible}` | Actualiza a `0.1.1` o superior y vuelve a probar con una notificación nueva |
 
 ## Seguridad
 

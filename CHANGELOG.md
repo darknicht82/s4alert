@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado semántico alineado con `manifest.json` y `package.json`.
 
+## [0.1.1] — 2026-12-24
+
+### Corregido
+
+- Clic en la notificación (cuerpo y botón `Abrir solicitud`) y enlace **Última notificada** del popup: ahora abren el `href` real del trámite guardado en el snapshot/outbox en lugar de reconstruir `https://portaldesolicitudes.utel.edu.mx/requests/{# de trámite visible}`, que devolvía 404 cuando el portal usa un id interno distinto. Si no hay URL guardada, se mantiene el respaldo `buildRequestUrl(id)`.
+- `lastAlert` guarda la URL real de la solicitud notificada para que el enlace de **Última notificada** coincida con la tarjeta de la lista.
+
 ## [0.1.0] — 2026-12-24
 
 Primera versión pública de S4Alert.

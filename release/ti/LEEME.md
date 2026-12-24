@@ -7,7 +7,7 @@ Guía completa en [docs/13-despliegue-ti.md](../../docs/13-despliegue-ti.md). Es
 El repositorio público aloja los entregables listos para TI en GitHub Pages:
 
 - `update.xml`: `https://darknicht82.github.io/s4alert/ti/update.xml`
-- `S4Alert-0.1.0.crx`: `https://darknicht82.github.io/s4alert/ti/S4Alert-0.1.0.crx`
+- `S4Alert-0.1.1.crx`: `https://darknicht82.github.io/s4alert/ti/S4Alert-0.1.1.crx`
 - Política recomendada: `https://darknicht82.github.io/s4alert/ti/ExtensionSettings.json`
 - Alternativa: `https://darknicht82.github.io/s4alert/ti/ExtensionInstallForcelist.txt`
 - ID de extensión: `kgfdnkcmbimdhfdklplgjbfmegnmddng` (`extension-id.txt`)

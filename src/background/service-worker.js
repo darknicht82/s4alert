@@ -140,12 +140,14 @@ async function flushOutbox() {
           id: validIds[0],
           estado: entry.estado || String(entry.title || '').split('·')[1]?.trim() || '',
           at: entry.createdAt || new Date().toISOString(),
+          url: isPortalUrl(entry.url) ? entry.url : '',
         };
       } else if (entry.kind === 'digest' && (entry.lastRequestId || validIds.length)) {
         lastAlert = {
           id: entry.lastRequestId || validIds[validIds.length - 1],
           estado: entry.lastEstado || '',
           at: entry.createdAt || new Date().toISOString(),
+          url: '',
         };
       }
     } catch (err) {
@@ -267,9 +269,23 @@ async function markSessionExpired() {
   await setBadge();
 }
 
-function parseNotificationUrl(notificationId) {
+function parseNotificationRequestId(notificationId) {
   const m = /^s4n:(\d+):/.exec(String(notificationId || ''));
-  return m ? buildRequestUrl(m[1]) : portalHomeUrl();
+  return m ? m[1] : '';
+}
+
+async function resolveNotificationUrl(notificationId) {
+  const id = parseNotificationRequestId(notificationId);
+  if (!id) return portalHomeUrl();
+  const [outbox, snapshot] = await Promise.all([
+    read(STORAGE.outbox, []),
+    read(STORAGE.snapshot, {}),
+  ]);
+  const entry = outbox.find((e) => e.notificationId === notificationId && e.url);
+  if (entry && isPortalUrl(entry.url)) return entry.url;
+  const storedUrl = snapshot?.[id]?.url;
+  if (storedUrl && isPortalUrl(storedUrl)) return storedUrl;
+  return buildRequestUrl(id);
 }
 
 async function focusOrOpen(url) {
@@ -496,11 +512,11 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 chrome.notifications.onClicked.addListener((notificationId) => {
-  focusOrOpen(parseNotificationUrl(notificationId)).catch(() => {});
+  resolveNotificationUrl(notificationId).then(focusOrOpen).catch(() => {});
 });
 
 chrome.notifications.onButtonClicked.addListener((notificationId) => {
-  focusOrOpen(parseNotificationUrl(notificationId)).catch(() => {});
+  resolveNotificationUrl(notificationId).then(focusOrOpen).catch(() => {});
 });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {

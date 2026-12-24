@@ -1,6 +1,6 @@
 {
   "name": "s4alert",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Extensión Chrome S4Alert: avisos de solicitudes del portal S4 Learning para el área WFM GM.",

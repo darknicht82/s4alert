@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const store = new Map();
 const sessionStore = new Map();
 const listeners = { localChanged: [], message: [], alarm: [], notifClick: [], notifButton: [] };
-const calls = { notifications: [], badge: [], tabsSent: [], tabsCreated: [] };
+const calls = { notifications: [], badge: [], tabsSent: [], tabsCreated: [], tabsUpdated: [] };
 let tabsOpen = [];
 
 const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
@@ -83,7 +83,9 @@ globalThis.chrome = {
       if (msg.type === 'S4N_PING') return { ok: true, page: 'requests' };
       return undefined;
     },
-    async update() {},
+    async update(id, o) {
+      calls.tabsUpdated.push({ id, ...o });
+    },
     async reload() {},
     async create(o) {
       calls.tabsCreated.push(o);
@@ -336,5 +338,41 @@ test('service worker: ráfaga de cambios respeta el máximo y agrupa el excedent
   assert.equal(state.lastAlert.id, '9000000010');
   assert.equal(state.lastAlert.estado, 'Asignado');
   await popup({ type: 'S4N_SET_CONFIG', patch: { maxAlertsPerPoll: 5 } });
+});
+
+test('service worker: clic de notificación abre el href real del trámite, no el ID visible', async () => {
+  const realUrl = 'https://portaldesolicitudes.utel.edu.mx/requests/12940';
+  const nueva = {
+    id: '9000000011',
+    nombre: 'Solicitud demo con enlace interno',
+    area: 'WFM GM',
+    estado: 'Abierto',
+    creadoEn: '2026-12-23 10:20:00',
+    url: realUrl,
+  };
+  const before = calls.notifications.length;
+  await snap([...base, nueva]);
+  const notif = calls.notifications.slice(before).find((n) => n.id === 's4n:9000000011:abierto:1');
+  assert.ok(notif, 'debe crear la notificación de la solicitud nueva');
+
+  const state = await popup({ type: 'S4N_GET_STATE' });
+  assert.equal(state.lastAlert.id, '9000000011');
+  assert.equal(state.lastAlert.url, realUrl, 'lastAlert conserva el enlace real para el popup');
+  assert.equal(state.matches.find((m) => m.id === '9000000011')?.url, realUrl);
+
+  tabsOpen = [{ id: 7, url: 'https://portaldesolicitudes.utel.edu.mx/login' }];
+  const beforeUpdates = calls.tabsUpdated.length;
+  listeners.notifClick[0](notif.id);
+  await new Promise((resolve) => setTimeout(resolve, 25));
+  assert.equal(calls.tabsUpdated.length, beforeUpdates + 1);
+  assert.equal(calls.tabsUpdated.at(-1).id, 7);
+  assert.equal(calls.tabsUpdated.at(-1).url, realUrl, 'no debe navegar a /requests/{id visible}');
+  assert.equal(calls.tabsUpdated.at(-1).active, true);
+
+  listeners.notifButton[0](notif.id);
+  await new Promise((resolve) => setTimeout(resolve, 25));
+  assert.equal(calls.tabsUpdated.length, beforeUpdates + 2);
+  assert.equal(calls.tabsUpdated.at(-1).url, realUrl);
+  tabsOpen = [];
 });
 

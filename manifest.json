@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "S4Alert",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Avisos de solicitudes del portal S4 Learning para el área WFM GM: refresco automático y notificaciones por estado.",
   "minimum_chrome_version": "120",
   "icons": {

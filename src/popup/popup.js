@@ -217,7 +217,8 @@ function render(s, skipSettings = false) {
     const prefix = document.createElement('span');
     prefix.textContent = 'Última notificada: ';
     const link = document.createElement('a');
-    link.href = buildRequestUrl(last.id);
+    const lastMatch = s.matches.find((r) => r.id === last.id);
+    link.href = lastMatch?.url || last.url || buildRequestUrl(last.id);
     link.target = '_blank';
     link.rel = 'noopener';
     link.title = `Abrir solicitud #${last.id}`;

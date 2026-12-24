@@ -62,7 +62,7 @@ El repositorio público `darknicht82/s4alert` publica los entregables TI en **Gi
 
 - Página base: `https://darknicht82.github.io/s4alert/`
 - `update.xml`: `https://darknicht82.github.io/s4alert/ti/update.xml`
-- CRX: `https://darknicht82.github.io/s4alert/ti/S4Alert-0.1.0.crx`
+- CRX: `https://darknicht82.github.io/s4alert/ti/S4Alert-0.1.1.crx`
 - Política recomendada: `https://darknicht82.github.io/s4alert/ti/ExtensionSettings.json`
 - ID de extensión: `kgfdnkcmbimdhfdklplgjbfmegnmddng` ([extension-id.txt](ti/extension-id.txt))
 
@@ -98,7 +98,7 @@ Ejemplo de `update.xml` generado (con la URL real sustituida y el ID real de `ex
 <?xml version="1.0" encoding="UTF-8"?>
 <gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">
   <app appid="<extension-id>">
-    <updatecheck codebase="https://intranet.ejemplo/s4alert/S4Alert-0.1.0.crx" version="0.1.0" />
+    <updatecheck codebase="https://intranet.ejemplo/s4alert/S4Alert-0.1.1.crx" version="0.1.1" />
   </app>
 </gupdate>
 ```

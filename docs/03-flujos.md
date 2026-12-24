@@ -122,7 +122,7 @@ id:               s4n:9000000001:asignado:1
 
 **Filtro/búsqueda del portal:** mientras hay búsqueda o filtro activo, `viewIsFiltered()` marca `meta.filtered` (inputs `type=search`, placeholder/etiqueta de buscar/filtrar con valor, o controles de filtro con valor distinto de "Todas/Todos") y el SW ignora el snapshot sin tocar `missingCount`, `notifiedKey` ni `present`. Al quitar el filtro, el siguiente snapshot completo se compara contra el último snapshot válido: las solicitudes que ya estaban en estado vigilado conservan su `notifiedKey` y no se re-notifican; solo las nuevas (o las que cambiaron de estado/entraron al vigilado durante el filtro) generan alerta, sujetas a `maxAlertsPerPoll`.
 
-Clic en cuerpo o botón → `focusOrOpen(url)`: reutiliza la pestaña del portal y navega al trámite; si no hay, crea una pestaña activa.
+Clic en cuerpo o botón → se resuelve la URL guardada del trámite (`href` real en outbox/snapshot; si no existe, `buildRequestUrl(id)`) → `focusOrOpen(url)`: reutiliza la pestaña del portal y navega al trámite; si no hay, crea una pestaña activa.
 
 **Ítem en el popup**: tarjeta-enlace (`<a target="_blank" rel="noopener">`) con `#id`, estado, nombre completo, `área · Creada {fecha}`, `Creado por`, `Asignado a` (según `fields`), y botón `Copiar #`. La sección incluye buscador (`#listSearch`), selector de tamaño de página (`#pageSize`: 10/25/50/100), paginación Anterior/Siguiente con números de página (ventana con elipsis), indicador `Página X de Y · a–b de N`; cambiar el filtro o el tamaño reinicia a la página 1.
 
