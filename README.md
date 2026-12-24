@@ -75,7 +75,7 @@ S4Alert/
 │  └─ popup/                     # popup.html / popup.css / popup.js
 ├─ scripts/                      # build-dist.mjs, pack.mjs, pack-ti.mjs, lib/zip.mjs
 ├─ tests/                        # pruebas node:test con datos ficticios de demostración
-├─ docs/                         # documentación técnica y de despliegue
+├─ docs/                         # documentación técnica y despliegue
 │  ├─ 00-alcance-requisitos.md
 │  ├─ 01-estructura.md
 │  ├─ 02-arquitectura.md
@@ -87,8 +87,11 @@ S4Alert/
 │  ├─ 08-viabilidad-riesgos.md
 │  ├─ 13-despliegue-ti.md
 │  ├─ 14-instalacion-usuarios.md
+│  ├─ index.html                 # página pública de GitHub Pages (descarga, guía e ilustraciones)
+│  ├─ img/                       # ilustraciones de uso con datos de ejemplo
+│  ├─ ti/                        # copias públicas de CRX, update.xml y política
 │  └─ adr/ADR-001-adaptador-portal.md
-├─ release/                      # entregables generados (no versionados)
+├─ release/                      # entregables generados localmente (no versionados)
 │  ├─ README.md
 │  ├─ descomprimida/             # ZIP para "Cargar descomprimida"
 │  ├─ ti/                        # CRX3, update.xml, extension-id.txt, politica/
@@ -102,7 +105,7 @@ Requisitos: Chrome 120 o superior, sesión activa en el portal y la pestaña `/r
 
 ### Para usuarios finales (sin comandos)
 
-Descarga el ZIP desde [GitHub Releases](https://github.com/darknicht82/s4alert/releases/latest) y sigue la guía paso a paso, incluida la solución de problemas, en [docs/14-instalacion-usuarios.md](docs/14-instalacion-usuarios.md). No requiere Node ni comandos.
+Página oficial de descarga e instalación: **https://darknicht82.github.io/s4alert/** (incluye ilustraciones del flujo, del popup y del aviso de Chrome). También puedes descargar el ZIP desde [GitHub Releases](https://github.com/darknicht82/s4alert/releases/latest) y seguir la guía paso a paso, incluida la solución de problemas, en [docs/14-instalacion-usuarios.md](docs/14-instalacion-usuarios.md). No requiere Node ni comandos.
 
 Si TI administra los equipos, no hace falta descargar nada: el despliegue con política instala y actualiza S4Alert automáticamente (ver [docs/13-despliegue-ti.md](docs/13-despliegue-ti.md)).
 
@@ -160,6 +163,16 @@ Genera en `release/ti/` el `.crx` firmado (CRX3), `update.xml`, `extension-id.tx
 
 Guía completa de alojamiento, políticas, verificación y actualizaciones: [docs/13-despliegue-ti.md](docs/13-despliegue-ti.md) y [release/README.md](release/README.md).
 
+### Publicación oficial (GitHub Pages)
+
+La página `https://darknicht82.github.io/s4alert/` y los entregables TI de `docs/ti/` se publican desde `main` con `docs/` como raíz de Pages. Para regenerar con la URL oficial:
+
+```bash
+npm run pack:ti -- --base-url https://darknicht82.github.io/s4alert/ti/
+```
+
+Después copia el CRX, `update.xml`, `extension-id.txt` y la política a `docs/ti/` y haz commit/push a `main`. El procedimiento completo está en [docs/13-despliegue-ti.md](docs/13-despliegue-ti.md#alojamiento-oficial-en-github-pages).
+
 ## Límites conocidos
 
 - Solo lee lo que la tabla renderizada muestra. Si el portal paginara y existieran solicitudes fuera de la página visible, esas filas no se verían.
@@ -184,5 +197,6 @@ Guía completa de alojamiento, políticas, verificación y actualizaciones: [doc
 | [docs/08-viabilidad-riesgos.md](docs/08-viabilidad-riesgos.md) | Viabilidad y riesgos |
 | [docs/13-despliegue-ti.md](docs/13-despliegue-ti.md) | Despliegue con política TI: CRX3, `update.xml`, hosting y políticas |
 | [docs/14-instalacion-usuarios.md](docs/14-instalacion-usuarios.md) | Instalación manual para usuarios finales y solución de problemas |
+| [docs/index.html](docs/index.html) | Página pública de GitHub Pages: descarga, instalación, ilustraciones y enlaces TI |
 | [docs/adr/ADR-001-adaptador-portal.md](docs/adr/ADR-001-adaptador-portal.md) | Fuente de datos del portal |
 | [release/README.md](release/README.md) | Entregables generados y reglas de llaves |

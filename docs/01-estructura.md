@@ -45,7 +45,11 @@ S4Alert/                             # raíz del repositorio
 │  ├─ state-machine.test.mjs
 │  ├─ outbox.test.mjs                # incluye retención y config
 │  └─ service-worker.test.mjs        # humo del SW con stub de APIs Chrome (sin mock del portal)
-└─ docs/                             # documentación técnica (00–08, 13) + adr/
+└─ docs/                             # documentación técnica + página pública de GitHub Pages
+   ├─ index.html                     # página de descarga, instalación e ilustraciones
+   ├─ img/                           # ilustraciones de uso con datos de ejemplo
+   ├─ ti/                            # copias públicas de CRX, update.xml y política
+   └─ adr/
 ```
 
 ## Responsabilidades por capa
@@ -73,3 +77,4 @@ Regla: `core/` y `shared/` nunca importan desde `background/`, `content/` ni `po
 - **`release/ti/`**: `.crx` firmado (CRX3), `update.xml`, `extension-id.txt` y ejemplos de política (`ExtensionSettings.json`, `ExtensionInstallForcelist.txt`) para despliegue por TI en OU/grupos autorizados.
 - **`release/llaves/`**: llave privada RSA que firma el CRX y su llave pública; **privado**, no se comparte ni se sube. El ID de extensión se deriva de la llave pública.
 - Nada de `release/` se edita a mano: se regenera con `npm run pack` o `npm run pack:ti -- --base-url https://...` (ver [13-despliegue-ti.md](13-despliegue-ti.md)). `dist/` sigue siendo la carpeta de desarrollo para "Cargar descomprimida".
+- Las copias públicas para TI y la página de descarga viven en `docs/ti/`, `docs/index.html` y `docs/img/`; GitHub Pages las publica desde `main`. Los archivos generados localmente en `release/` no se versionan.
