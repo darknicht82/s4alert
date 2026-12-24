@@ -1,0 +1,103 @@
+Abierto
+
+Asignado
+
+En análisis
+
+Pendiente por cliente
+
+Resuelto
+
+Cancelado
+
+Rechazado
+
+En desarrollo
+
+Aprobado
+
+Aprobado-Pendiente Vo.bo
+
+Bloqueado
+
+En pruebas usuario
+
+En refinamiento
+
+Pendiente IT
+
+En pruebas IT
+
+Resuelto sin Go Live
+
+Pendiente por proveedor
+
+Check copy
+
+Llenado de formato
+
+En revisión
+
+Postergado
+
+En pausa
+
+Aprobado por Jefe Inmediato para ingresar al funnel de iniciativa
+
+Abierto y asignado
+
+Abierto y en atención
+
+Derivado a otra área.
+
+Cancelado por area usuaria
+
+Recibido
+
+En proceso
+
+Finalizado
+
+Entregado
+
+Esperando Info
+
+En VoBo
+
+En diseño
+
+En Copy
+
+Ajustes cliente
+
+En VoBo de copy
+
+En edición
+
+Falta asignar diseñador
+
+Pendiente
+
+Transferido
+
+En Comité
+
+In Progress
+
+Revision
+
+Optimizado
+
+En medición
+
+En progreso
+
+Cerrado
+
+Activado
+
+Derivado a otra área
+
+Por asignar
+
+Escalado

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>S4Alert</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="" width="28" height="28" />
+        <div>
+          <h1>S4Alert</h1>
+          <p class="sub">Gestión de Folios</p>
+        </div>
+      </div>
+      <span id="statusPill" class="pill">Cargando…</span>
+    </header>
+
+    <section id="newIndicator" class="new-indicator" aria-live="polite">
+      <div class="new-main">
+        <span id="newIndicatorCount" class="new-count">0</span>
+        <span id="newIndicatorText" class="new-text">Sin solicitudes nuevas desde tu última consulta</span>
+      </div>
+      <div id="lastNotice" class="last-notice">Última notificada: aún sin alertas</div>
+    </section>
+
+    <section class="meta">
+      <div><span class="label">Última lectura</span><span id="lastCheck">—</span></div>
+      <div><span class="label">Último sondeo</span><span id="lastAttempt">—</span></div>
+      <div><span class="label">Próximo sondeo</span><span id="nextPoll">—</span></div>
+      <div><span class="label">Próximo refresco visible</span><span id="nextRefresh">—</span></div>
+      <div id="errorLine" class="error" hidden></div>
+    </section>
+
+    <section class="meta" aria-label="Sesión del portal">
+      <div><span class="label">Sesión</span><span id="sessionState">—</span></div>
+      <div><span class="label">Inicio de sesión</span><span id="sessionSince">—</span></div>
+    </section>
+
+    <section class="actions">
+      <button id="btnCheck" class="btn primary" type="button">Verificar ahora</button>
+      <button id="btnPause" class="btn" type="button">Pausar</button>
+    </section>
+    <p id="actionMsg" class="hint" aria-live="polite"></p>
+
+    <section class="counts" id="stateCounts" aria-label="Conteo por estado"></section>
+
+    <section>
+      <h2>Solicitudes en estados vigilados <span id="matchesCount" class="count-badge">0</span></h2>
+      <div class="list-tools">
+        <input id="listSearch" type="search" placeholder="Filtrar por #, nombre, estado, área, asignado…" autocomplete="off" aria-label="Filtrar solicitudes en estados vigilados" />
+      </div>
+      <div id="listFilterInfo" class="hint subtle" hidden></div>
+      <div id="emptyMsg" class="empty">No hay solicitudes del área en los estados vigilados.</div>
+      <div id="alertsList" class="alerts"></div>
+      <div id="listPager" class="pager" hidden>
+        <div class="pager-top">
+          <label class="page-size">Por página
+            <select id="pageSize">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+          <span id="pageInfo" class="hint subtle"></span>
+        </div>
+        <div class="pager-controls">
+          <button id="btnPrevPage" class="mini-btn" type="button">Anterior</button>
+          <span id="pageNumbers" class="page-numbers"></span>
+          <button id="btnNextPage" class="mini-btn" type="button">Siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <details id="settingsBox">
+      <summary>Ajustes</summary>
+      <form id="settingsForm">
+        <div>
+          <div class="group-label">Áreas vigiladas</div>
+          <div id="areaChecks" class="checks" role="group" aria-label="Áreas vigiladas"></div>
+        </div>
+        <div>
+          <div class="group-label">Estados vigilados</div>
+          <div class="search-row">
+            <input id="stateSearch" type="search" placeholder="Filtrar estados…" autocomplete="off" />
+            <button id="btnStatesAll" class="mini-btn" type="button" title="Marcar los estados visibles">Todos</button>
+            <button id="btnStatesClear" class="mini-btn" type="button" title="Desmarcar los estados visibles">Ninguno</button>
+          </div>
+          <div id="stateChecks" class="checks checks-scroll" role="group" aria-label="Estados vigilados"></div>
+          <div class="hint subtle">Al menos uno; si se desmarcan todos se restauran los predeterminados.</div>
+        </div>
+        <div>
+          <div class="group-label">Filtro por asignado a (opcional)</div>
+          <div class="search-row">
+            <input id="assigneeSearch" type="search" placeholder="Filtrar asignados…" autocomplete="off" aria-label="Filtrar asignados" />
+          </div>
+          <div id="assigneeChecks" class="checks" role="group" aria-label="Filtro por asignado a"></div>
+          <div class="hint subtle">Sin marcas = cualquier asignado. Usa el buscador del portal u observa más solicitudes para ver más nombres.</div>
+        </div>
+        <fieldset class="fields-group">
+          <legend>Campos visibles en aviso y lista</legend>
+          <div class="checks one-col">
+            <label class="check"><input id="fFieldNombre" type="checkbox" /> Nombre de solicitud</label>
+            <label class="check"><input id="fFieldArea" type="checkbox" /> Área</label>
+            <label class="check"><input id="fFieldCreadoEn" type="checkbox" /> Fecha de creación</label>
+            <label class="check"><input id="fFieldAsignadoA" type="checkbox" /> Asignado a</label>
+            <label class="check"><input id="fFieldCreadoPor" type="checkbox" /> Creado por</label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <label>Refresco pestaña visible (s)
+            <input id="fRefresh" type="number" min="10" max="600" step="1" />
+          </label>
+          <label>Sondeo en segundo plano (min)
+            <input id="fPoll" type="number" min="0.5" max="60" step="0.5" />
+          </label>
+        </div>
+        <label>Máximo de notificaciones por sondeo (1–50)
+          <input id="fMaxAlerts" type="number" min="1" max="50" step="1" />
+        </label>
+        <div class="hint">Si en un sondeo cambian más solicitudes que este límite, se notifican las primeras y el resto se agrupa en un solo aviso resumen.</div>
+        <label class="check"><input id="fAuto" type="checkbox" /> Auto-refrescar la pestaña del portal</label>
+        <label class="check"><input id="fBackground" type="checkbox" /> Refrescar en segundo plano cada sondeo</label>
+        <label class="check"><input id="fNotif" type="checkbox" /> Mostrar notificaciones de Chrome</label>
+        <label class="check"><input id="fSound" type="checkbox" /> Sonido en las notificaciones</label>
+        <div class="row">
+          <button class="btn primary" type="submit">Guardar ajustes</button>
+          <span id="savedMsg" class="hint"></span>
+        </div>
+      </form>
+    </details>
+
+    <details id="diagBox">
+      <summary>Diagnóstico</summary>
+      <pre id="diagPre"></pre>
+      <button id="btnCopyDiag" class="btn" type="button">Copiar diagnóstico</button>
+    </details>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

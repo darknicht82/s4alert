@@ -1,0 +1,13 @@
+{
+  "name": "s4alert",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Extensión Chrome S4Alert: avisos de solicitudes del portal S4 Learning para el área WFM GM.",
+  "scripts": {
+    "test": "node --test tests/matching.test.mjs tests/state-machine.test.mjs tests/outbox.test.mjs tests/service-worker.test.mjs",
+    "build": "node scripts/build-dist.mjs",
+    "pack": "node scripts/pack.mjs",
+    "pack:ti": "node scripts/pack-ti.mjs"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "S4Alert",
+  "version": "0.1.0",
+  "description": "Avisos de solicitudes del portal S4 Learning para el área WFM GM: refresco automático y notificaciones por estado.",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "alarms", "notifications", "scripting"],
+  "host_permissions": ["https://portaldesolicitudes.utel.edu.mx/*"],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "S4Alert",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://portaldesolicitudes.utel.edu.mx/*"],
+      "js": ["src/content/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

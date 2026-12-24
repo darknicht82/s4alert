@@ -1,0 +1,34 @@
+# Dependencias y artefactos generados
+node_modules/
+dist/
+
+# Entregables generados de release/ (se regeneran con npm run pack / pack:ti)
+release/descomprimida/
+release/ti/*.crx
+release/ti/update.xml
+release/ti/extension-id.txt
+release/ti/politica/
+
+# Llaves y material privado: NUNCA versionar
+*.pem
+*.key
+*.p12
+*.pfx
+release/llaves/*.pem
+release/llaves/*.key
+*.bak
+*.backup
+
+# Documentos internos de trabajo (no forman parte de la publicación)
+AGENTS.md
+docs/09-trazabilidad.md
+docs/10-plan-trabajo.md
+docs/11-flujos-trabajo.md
+docs/12-sugerencias.md
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
