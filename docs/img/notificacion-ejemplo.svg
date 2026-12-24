@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">Aviso de Chrome de S4Alert</title>
+  <desc id="desc">Ilustración de una notificación de Chrome de S4Alert con datos de ejemplo: título con el estado, trámite, área, fecha, asignado y botón Abrir solicitud.</desc>
+  <defs>
+    <filter id="shadow" x="-12%" y="-10%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <style>
+    .sans { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+    .ct { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .cd { font-size: 11.5px; fill: #475569; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <rect x="0" y="0" width="960" height="360" rx="16" fill="#f8fafc"/>
+  <text x="32" y="42" class="sans" font-size="24" font-weight="700" fill="#253a73">Aviso de Chrome</text>
+  <text x="32" y="64" class="sans" font-size="13" fill="#64748b">Ilustración con datos de ejemplo · No es una captura real</text>
+
+  <!-- Anotaciones -->
+  <g class="sans">
+    <circle cx="44" cy="122" r="13" fill="#2f4b8f"/>
+    <text x="44" y="126.5" text-anchor="middle" class="num">1</text>
+    <text x="66" y="117" class="ct">Título: S4Alert · estado</text>
+    <text x="66" y="134" class="cd">Muestra el estado vigilado que disparó el aviso.</text>
+    <path d="M382 122h134" stroke="#94a3b8" stroke-width="1.2"/>
+    <circle cx="516" cy="122" r="2.5" fill="#2f4b8f"/>
+
+    <circle cx="44" cy="180" r="13" fill="#2f4b8f"/>
+    <text x="44" y="184.5" text-anchor="middle" class="num">2</text>
+    <text x="66" y="175" class="ct">Contenido según Ajustes</text>
+    <text x="66" y="192" class="cd">Incluye #, nombre, área, fecha y asignado a.</text>
+    <text x="66" y="208" class="cd">Puedes ocultar campos desde Ajustes.</text>
+    <path d="M382 180h134" stroke="#94a3b8" stroke-width="1.2"/>
+    <circle cx="516" cy="180" r="2.5" fill="#2f4b8f"/>
+
+    <circle cx="44" cy="242" r="13" fill="#2f4b8f"/>
+    <text x="44" y="246.5" text-anchor="middle" class="num">3</text>
+    <text x="66" y="237" class="ct">Botón Abrir solicitud</text>
+    <text x="66" y="254" class="cd">Lleva directo al trámite en el portal, sin buscar el folio.</text>
+    <path d="M382 242h134" stroke="#94a3b8" stroke-width="1.2"/>
+    <circle cx="516" cy="242" r="2.5" fill="#2f4b8f"/>
+  </g>
+
+  <!-- Notificación -->
+  <rect x="532" y="36" width="396" height="274" rx="12" fill="#ffffff" stroke="#cbd5e1" filter="url(#shadow)"/>
+  <g class="sans">
+    <circle cx="556" cy="60" r="7" fill="#4285f4"/>
+    <circle cx="556" cy="60" r="4.2" fill="#ffffff"/>
+    <circle cx="556" cy="60" r="2.4" fill="#4285f4"/>
+    <text x="570" y="64" font-size="11" fill="#64748b">Chrome</text>
+    <text x="904" y="64" text-anchor="end" font-size="10.5" fill="#94a3b8">ahora</text>
+
+    <rect x="546" y="82" width="20" height="20" rx="5" fill="#253a73"/>
+    <path d="M552 96c1.5-3.2 2.7-5.2 4-7 1.3 1.8 2.5 3.8 4 7M553.5 97h5M556 99v2.5" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+    <text x="574" y="96" font-size="11" fill="#475569">S4Alert</text>
+
+    <text x="546" y="122" font-size="14" font-weight="700" fill="#1f2937">S4Alert · Abierto</text>
+    <text x="546" y="146" font-size="12" fill="#1f2937">#9000000002 · Solicitud demo 2</text>
+    <text x="546" y="164" font-size="12" fill="#1f2937">WFM GM · 2026-12-24 10:41:00</text>
+    <text x="546" y="182" font-size="12" fill="#1f2937">Asignado a: PERSONA DEMO 1</text>
+
+    <path d="M546 206h368" stroke="#e2e8f0"/>
+    <rect x="546" y="218" width="368" height="34" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="730" y="239.5" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">Abrir solicitud</text>
+  </g>
+
+  <text x="730" y="338" text-anchor="middle" class="sans" font-size="11" fill="#64748b">La apariencia exacta depende del sistema operativo y de la versión de Chrome.</text>
+</svg>

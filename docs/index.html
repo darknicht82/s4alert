@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S4Alert · Descarga e instalación</title>
+  <link rel="icon" type="image/png" href="img/s4alert-icon-48.png">
   <style>
     :root { color-scheme: light dark; --azul: #1f4e79; --fondo: #f5f7fa; --tarjeta: #ffffff; --texto: #1f2933; --borde: #d9e2ec; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.55; }
-    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 56px; }
+    main { max-width: 900px; margin: 0 auto; padding: 32px 20px 56px; }
     header { background: var(--azul); color: #fff; padding: 28px 20px; }
-    header div { max-width: 780px; margin: 0 auto; }
+    header div { max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+    header img { border-radius: 12px; flex: none; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
     h1 { margin: 0 0 8px; font-size: 2rem; }
+    header p { margin: 0; }
     h2 { margin-top: 32px; font-size: 1.35rem; }
     h3 { margin-bottom: 6px; }
     .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 20px; margin: 16px 0; }
@@ -22,6 +25,10 @@
     table { width: 100%; border-collapse: collapse; margin-top: 8px; }
     th, td { border: 1px solid var(--borde); padding: 8px; text-align: left; vertical-align: top; }
     th { background: #eef3f8; }
+    .galeria { display: grid; gap: 18px; margin: 16px 0 8px; }
+    figure.ilustracion { margin: 0; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 12px; }
+    figure.ilustracion img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    figure.ilustracion figcaption { margin-top: 10px; font-size: 0.9rem; color: #52606d; }
     footer { margin-top: 40px; font-size: 0.9rem; color: #52606d; }
     @media (prefers-color-scheme: dark) {
       :root { --fondo: #0f1720; --tarjeta: #16202b; --texto: #e6edf3; --borde: #2d3b4a; --azul: #2f6da3; }
@@ -29,6 +36,7 @@
       code { background: #243242; }
       th { background: #1d2a38; }
       .boton.secundario { background: #3d5a73; }
+      figure.ilustracion figcaption { color: #9fb3c8; }
       footer { color: #9fb3c8; }
     }
   </style>
@@ -36,8 +44,11 @@
 <body>
   <header>
     <div>
-      <h1>S4Alert</h1>
-      <p>Extensión de Chrome para vigilar solicitudes del portal y avisar cambios de estado. Funciona 100 % local en tu navegador.</p>
+      <img src="img/s4alert-icon-128.png" alt="Icono de S4Alert" width="64" height="64">
+      <div>
+        <h1>S4Alert</h1>
+        <p>Extensión de Chrome para vigilar solicitudes del portal y avisar cambios de estado. Funciona 100 % local en tu navegador.</p>
+      </div>
     </div>
   </header>
   <main>
@@ -49,6 +60,23 @@
         <a class="boton secundario" href="https://github.com/darknicht82/s4alert/releases/latest">Ver todas las versiones</a>
       </p>
       <p>Guía completa con actualización y solución de problemas: <a href="https://github.com/darknicht82/s4alert/blob/main/docs/14-instalacion-usuarios.md">docs/14-instalacion-usuarios.md</a>.</p>
+    </div>
+
+    <h2 id="como-se-ve">Cómo se ve y cómo se usa</h2>
+    <p>Estas imágenes son ilustraciones de apoyo con datos de ejemplo (no capturas del portal real). La extensión instalada usa únicamente la información que ya muestra tu sesión del portal.</p>
+    <div class="galeria">
+      <figure class="ilustracion">
+        <img src="img/flujo-uso.svg" width="960" height="440" alt="Flujo de uso de S4Alert: abrir el portal, S4Alert vigila la tabla, llega una notificación de Chrome y se revisa el popup." loading="lazy">
+        <figcaption><strong>Flujo de uso.</strong> Abre el portal con tu sesión, deja la pestaña <code>/requests</code> abierta y revisa avisos y solicitudes desde el popup.</figcaption>
+      </figure>
+      <figure class="ilustracion">
+        <img src="img/popup-ejemplo.svg" width="960" height="960" alt="Ilustración del popup de S4Alert con estado, indicador de nuevas solicitudes, última notificada, próximos sondeos, lista de solicitudes y ajustes." loading="lazy">
+        <figcaption><strong>Popup.</strong> Estado del monitoreo, nuevas solicitudes notificadas, próxima lectura, lista filtrable y acceso a Ajustes y Diagnóstico.</figcaption>
+      </figure>
+      <figure class="ilustracion">
+        <img src="img/notificacion-ejemplo.svg" width="960" height="360" alt="Ilustración de una notificación de Chrome de S4Alert con título S4Alert Abierto, número de trámite, área, fecha, asignado y botón Abrir solicitud." loading="lazy">
+        <figcaption><strong>Aviso de Chrome.</strong> Se muestra una vez por transición a estado vigilado e incluye el botón para abrir el trámite.</figcaption>
+      </figure>
     </div>
 
     <h2>Instalación manual paso a paso</h2>

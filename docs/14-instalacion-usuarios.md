@@ -48,6 +48,7 @@ Si tu equipo es corporativo y TI gestiona políticas de Chrome, pide el desplieg
 - El popup muestra el estado, la última solicitud notificada y la lista de solicitudes vigiladas con filtro y paginación.
 - Si el portal muestra un filtro o búsqueda activa, el monitoreo se pausa hasta quitarlo para no marcar solicitudes como ausentes.
 - Si la sesión expira, el badge muestra `!`; inicia sesión de nuevo y vuelve a `/requests` para reanudar.
+- Para ver ilustraciones del flujo, del popup y del aviso de Chrome, consulta la sección [Cómo se ve y cómo se usa](https://darknicht82.github.io/s4alert/#como-se-ve) en la página de S4Alert.
 
 ## Cómo actualizar la instalación manual
 

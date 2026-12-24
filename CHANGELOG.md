@@ -28,6 +28,7 @@ Primera versión pública de S4Alert.
 - **Empaquetado ZIP** con `npm run pack`: genera `release/descomprimida/S4Alert-<versión>.zip` con `manifest.json`, `src/` e `icons/`.
 - **Despliegue por política TI** con `npm run pack:ti -- --base-url https://<host>/<ruta>/`: firma un CRX3 (RSA 2048 SHA-256) con `update_url` incrustado y genera en `release/ti/` el `.crx`, `update.xml`, `extension-id.txt` y ejemplos de política. La llave privada queda aislada en `release/llaves/` y nunca se comparte.
 - **Guía de instalación para usuarios finales** en `docs/14-instalacion-usuarios.md` y publicación del ZIP en GitHub Releases.
+- **Página de descarga en GitHub Pages** con enlaces de instalación manual y TI, e ilustraciones del flujo de uso, el popup y el aviso de Chrome con datos de ejemplo.
 - **Áreas multiselección** (`areas: string[]`) con áreas observadas y seleccionadas; migración automática desde `area` legado.
 - **Filtro opcional por `Asignado a`** (`assignees: string[]`) con asignados observados/seleccionados y opción `(Sin asignar)`; vacío significa cualquier asignado.
 - **Toggles de campos visibles** (`nombre`, `area`, `creadoEn`, `asignadoA`, `creadoPor`) aplicados en notificaciones y en la tarjeta del popup; se lee y guarda `creadoPor`.

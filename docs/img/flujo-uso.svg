@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+  <title id="title">Cómo se utiliza S4Alert</title>
+  <desc id="desc">Flujo en cuatro pasos: abrir el portal, S4Alert vigila la tabla, llega una notificación de Chrome y se revisa el popup.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <style>
+    .sans { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+    .card-title { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .card-desc { font-size: 11.5px; fill: #475569; }
+    .step-num { font-size: 13px; font-weight: 700; fill: #ffffff; }
+    .url { font-size: 8px; fill: #64748b; }
+    .tiny { font-size: 8.5px; fill: #475569; }
+    .tiny-bold { font-size: 8.5px; font-weight: 700; fill: #1f2937; }
+    .chip-text { font-size: 8.5px; font-weight: 600; fill: #ffffff; }
+  </style>
+
+  <rect x="0" y="0" width="960" height="440" rx="16" fill="#f8fafc"/>
+  <text x="32" y="42" class="sans" font-size="24" font-weight="700" fill="#253a73">Cómo se utiliza S4Alert</text>
+  <text x="32" y="64" class="sans" font-size="13" fill="#64748b">Ilustración con datos de ejemplo · El monitoreo es automático mientras la pestaña del portal esté abierta</text>
+
+  <!-- Paso 1 -->
+  <rect x="24" y="84" width="216" height="300" rx="12" fill="#ffffff" stroke="#d9e2ec" filter="url(#shadow)"/>
+  <circle cx="42" cy="110" r="13" fill="#2f4b8f"/>
+  <text x="42" y="115" text-anchor="middle" class="sans step-num">1</text>
+  <text x="62" y="115" class="sans card-title">Abre el portal</text>
+  <rect x="40" y="132" width="184" height="112" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <path d="M40 152h184" stroke="#e2e8f0"/>
+  <circle cx="51" cy="142" r="2.5" fill="#f87171"/>
+  <circle cx="60" cy="142" r="2.5" fill="#fbbf24"/>
+  <circle cx="69" cy="142" r="2.5" fill="#4ade80"/>
+  <rect x="79" y="137" width="133" height="10" rx="5" fill="#e2e8f0"/>
+  <text x="86" y="144.5" class="sans url">portaldesolicitudes…/requests</text>
+  <text x="52" y="172" class="sans tiny-bold">Portal de solicitudes</text>
+  <circle cx="56" cy="187" r="3" fill="#16a34a"/>
+  <text x="64" y="190" class="sans tiny">Sesión iniciada</text>
+  <rect x="52" y="200" width="64" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="124" y="200" width="88" height="8" rx="4" fill="#eef2f7"/>
+  <rect x="52" y="218" width="52" height="8" rx="4" fill="#dbeafe"/>
+  <rect x="112" y="218" width="100" height="8" rx="4" fill="#eef2f7"/>
+  <text x="40" y="266" class="sans card-desc">Inicia sesión y deja abierta la</text>
+  <text x="40" y="283" class="sans card-desc">pestaña /requests mientras</text>
+  <text x="40" y="300" class="sans card-desc">quieras monitorear.</text>
+
+  <!-- Flecha 1 -->
+  <path d="M246 220h6m-3-4 4 4-4 4" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Paso 2 -->
+  <rect x="258" y="84" width="216" height="300" rx="12" fill="#ffffff" stroke="#d9e2ec" filter="url(#shadow)"/>
+  <circle cx="276" cy="110" r="13" fill="#2f4b8f"/>
+  <text x="276" y="115" text-anchor="middle" class="sans step-num">2</text>
+  <text x="296" y="115" class="sans card-title">S4Alert vigila</text>
+  <rect x="274" y="132" width="184" height="112" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <path d="M274 152h184" stroke="#e2e8f0"/>
+  <circle cx="285" cy="142" r="2.5" fill="#f87171"/>
+  <circle cx="294" cy="142" r="2.5" fill="#fbbf24"/>
+  <circle cx="303" cy="142" r="2.5" fill="#4ade80"/>
+  <rect x="313" y="137" width="133" height="10" rx="5" fill="#e2e8f0"/>
+  <text x="320" y="144.5" class="sans url">portaldesolicitudes…/requests</text>
+  <rect x="288" y="164" width="72" height="8" rx="4" fill="#dbeafe"/>
+  <rect x="368" y="164" width="76" height="8" rx="4" fill="#eef2f7"/>
+  <rect x="288" y="182" width="58" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="354" y="182" width="90" height="8" rx="4" fill="#eef2f7"/>
+  <rect x="288" y="200" width="80" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="376" y="200" width="68" height="8" rx="4" fill="#eef2f7"/>
+  <rect x="314" y="218" width="136" height="18" rx="9" fill="#253a73"/>
+  <text x="323" y="230.5" class="sans chip-text">S4Alert · actualiza en 24 s</text>
+  <rect x="428" y="222" width="16" height="10" rx="4" fill="#486581"/>
+  <text x="436" y="230" text-anchor="middle" class="sans" font-size="6" fill="#ffffff">Pausar</text>
+  <text x="274" y="266" class="sans card-desc">Refresca cada 30 s con la</text>
+  <text x="274" y="283" class="sans card-desc">pestaña visible y sondea cada</text>
+  <text x="274" y="300" class="sans card-desc">2 min en segundo plano.</text>
+
+  <!-- Flecha 2 -->
+  <path d="M480 220h6m-3-4 4 4-4 4" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Paso 3 -->
+  <rect x="492" y="84" width="216" height="300" rx="12" fill="#ffffff" stroke="#d9e2ec" filter="url(#shadow)"/>
+  <circle cx="510" cy="110" r="13" fill="#2f4b8f"/>
+  <text x="510" y="115" text-anchor="middle" class="sans step-num">3</text>
+  <text x="530" y="115" class="sans card-title">Recibe la alerta</text>
+  <rect x="508" y="132" width="184" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" filter="url(#shadow)"/>
+  <circle cx="523" cy="149" r="8" fill="#2f4b8f"/>
+  <path d="M519.5 149.5c1.2-2.2 2.1-3.6 3-4.8 1 1.2 1.9 2.6 3 4.8M521 150.5h4M523 152v2" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round"/>
+  <text x="536" y="146" class="sans tiny-bold">S4Alert · Abierto</text>
+  <text x="536" y="156" class="sans" font-size="7" fill="#64748b">ahora</text>
+  <text x="520" y="172" class="sans tiny-bold">#9000000002 · Solicitud demo 2</text>
+  <text x="520" y="184" class="sans tiny">WFM GM · 2026-12-24 10:41:00</text>
+  <text x="520" y="196" class="sans tiny">Asignado a: PERSONA DEMO 1</text>
+  <rect x="520" y="210" width="160" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="600" y="224.5" text-anchor="middle" class="sans tiny-bold">Abrir solicitud</text>
+  <text x="508" y="266" class="sans card-desc">Avisa una vez por transición:</text>
+  <text x="508" y="283" class="sans card-desc">nueva, cambio de estado o</text>
+  <text x="508" y="300" class="sans card-desc">reingreso a un estado vigilado.</text>
+
+  <!-- Flecha 3 -->
+  <path d="M714 220h6m-3-4 4 4-4 4" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Paso 4 -->
+  <rect x="726" y="84" width="216" height="300" rx="12" fill="#ffffff" stroke="#d9e2ec" filter="url(#shadow)"/>
+  <circle cx="744" cy="110" r="13" fill="#2f4b8f"/>
+  <text x="744" y="115" text-anchor="middle" class="sans step-num">4</text>
+  <text x="764" y="115" class="sans card-title">Revisa el popup</text>
+  <rect x="742" y="132" width="184" height="112" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <circle cx="756" cy="147" r="6" fill="#2f4b8f"/>
+  <text x="766" y="148" class="sans tiny-bold">S4Alert</text>
+  <rect x="846" y="140" width="66" height="14" rx="7" fill="#dcfce7"/>
+  <text x="879" y="150" text-anchor="middle" class="sans" font-size="7" font-weight="700" fill="#166534">Monitoreando</text>
+  <rect x="750" y="158" width="168" height="26" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <circle cx="764" cy="171" r="8" fill="#2f4b8f"/>
+  <text x="764" y="174" text-anchor="middle" class="sans" font-size="8" font-weight="700" fill="#ffffff">2</text>
+  <text x="778" y="174" class="sans" font-size="7.5" font-weight="700" fill="#1e3a8a">2 nuevas notificadas</text>
+  <rect x="750" y="190" width="168" height="24" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="750" y="190" width="3" height="24" rx="1.5" fill="#16a34a"/>
+  <text x="759" y="200" class="sans" font-size="7.5" font-weight="700" fill="#2f4b8f">#9000000002</text>
+  <rect x="806" y="193" width="30" height="10" rx="5" fill="#e0e7ff"/>
+  <text x="821" y="200.5" text-anchor="middle" class="sans" font-size="5.5" fill="#3730a3">Abierto</text>
+  <rect x="840" y="193" width="26" height="10" rx="5" fill="#16a34a"/>
+  <text x="853" y="200.5" text-anchor="middle" class="sans" font-size="5.5" font-weight="700" fill="#ffffff">Nueva</text>
+  <text x="759" y="210" class="sans" font-size="6.5" fill="#334155">Solicitud demo 2</text>
+  <rect x="750" y="220" width="168" height="16" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="750" y="220" width="3" height="16" rx="1.5" fill="#2f4b8f"/>
+  <text x="759" y="231" class="sans" font-size="7" fill="#334155">#9000000001</text>
+  <text x="806" y="231" class="sans" font-size="7" fill="#64748b">Solicitud demo 1</text>
+  <text x="742" y="266" class="sans card-desc">Filtra la lista por estado o</text>
+  <text x="742" y="283" class="sans card-desc">texto; en Ajustes cambia áreas,</text>
+  <text x="742" y="300" class="sans card-desc">estados, asignados e intervalos.</text>
+
+  <rect x="24" y="398" width="912" height="26" rx="8" fill="#eef3f8"/>
+  <text x="480" y="415" text-anchor="middle" class="sans" font-size="11.5" fill="#475569">Todo ocurre en tu navegador · Sin backend ni servicios externos · Datos de ejemplo, no es una captura real del portal</text>
+</svg>
