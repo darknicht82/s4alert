@@ -86,6 +86,7 @@ S4Alert/
 │  ├─ 07-escalabilidad.md
 │  ├─ 08-viabilidad-riesgos.md
 │  ├─ 13-despliegue-ti.md
+│  ├─ 14-instalacion-usuarios.md
 │  └─ adr/ADR-001-adaptador-portal.md
 ├─ release/                      # entregables generados (no versionados)
 │  ├─ README.md
@@ -98,6 +99,14 @@ S4Alert/
 ## Instalación en Chrome
 
 Requisitos: Chrome 120 o superior, sesión activa en el portal y la pestaña `/requests` abierta.
+
+### Para usuarios finales (sin comandos)
+
+Descarga el ZIP desde [GitHub Releases](https://github.com/darknicht82/s4alert/releases/latest) y sigue la guía paso a paso, incluida la solución de problemas, en [docs/14-instalacion-usuarios.md](docs/14-instalacion-usuarios.md). No requiere Node ni comandos.
+
+Si TI administra los equipos, no hace falta descargar nada: el despliegue con política instala y actualiza S4Alert automáticamente (ver [docs/13-despliegue-ti.md](docs/13-despliegue-ti.md)).
+
+### Instalación desde el código (desarrollo)
 
 1. Genera la carpeta instalable `dist/`, que contiene solo `manifest.json`, `src/` e `icons/`:
 
@@ -174,5 +183,6 @@ Guía completa de alojamiento, políticas, verificación y actualizaciones: [doc
 | [docs/07-escalabilidad.md](docs/07-escalabilidad.md) | Límites y crecimiento |
 | [docs/08-viabilidad-riesgos.md](docs/08-viabilidad-riesgos.md) | Viabilidad y riesgos |
 | [docs/13-despliegue-ti.md](docs/13-despliegue-ti.md) | Despliegue con política TI: CRX3, `update.xml`, hosting y políticas |
+| [docs/14-instalacion-usuarios.md](docs/14-instalacion-usuarios.md) | Instalación manual para usuarios finales y solución de problemas |
 | [docs/adr/ADR-001-adaptador-portal.md](docs/adr/ADR-001-adaptador-portal.md) | Fuente de datos del portal |
 | [release/README.md](release/README.md) | Entregables generados y reglas de llaves |
