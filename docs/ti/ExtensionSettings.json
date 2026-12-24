@@ -1,0 +1,7 @@
+{
+  "kgfdnkcmbimdhfdklplgjbfmegnmddng": {
+    "installation_mode": "force_installed",
+    "update_url": "https://darknicht82.github.io/s4alert/ti/update.xml",
+    "override_update_url": true
+  }
+}

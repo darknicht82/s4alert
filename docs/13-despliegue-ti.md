@@ -54,9 +54,29 @@ Sin `--base-url` (o sin `S4ALERT_UPDATE_BASE_URL`) usa la URL de ejemplo `https:
 - **La llave privada nunca se incluye en el CRX/ZIP ni se sube al servidor.** Respáldala: cambiarla cambia el ID y obliga a reinstalar/reconfigurar la política en todos los equipos.
 - Si se filtra o se pierde, hay que generar otra llave, obtener un ID nuevo y actualizar la política; el ID anterior deja de recibir actualizaciones.
 
-## Dónde se sube para que se despliegue
+## Dónde se publica
 
-Sí hay que alojar dos archivos en un servidor HTTPS interno (IIS, Apache, Nginx, blob/static hosting interno, etc.) accesible por los equipos gestionados:
+### Alojamiento oficial en GitHub Pages
+
+El repositorio público `darknicht82/s4alert` publica los entregables TI en **GitHub Pages** (rama `main`, carpeta `docs/` con `.nojekyll`):
+
+- Página base: `https://darknicht82.github.io/s4alert/`
+- `update.xml`: `https://darknicht82.github.io/s4alert/ti/update.xml`
+- CRX: `https://darknicht82.github.io/s4alert/ti/S4Alert-0.1.0.crx`
+- Política recomendada: `https://darknicht82.github.io/s4alert/ti/ExtensionSettings.json`
+- ID de extensión: `kgfdnkcmbimdhfdklplgjbfmegnmddng` ([extension-id.txt](ti/extension-id.txt))
+
+Los archivos publicados viven en `docs/ti/`. Para publicar una actualización:
+
+```bash
+npm run pack:ti -- --base-url https://darknicht82.github.io/s4alert/ti/
+```
+
+y copia `S4Alert-<versión>.crx`, `update.xml`, `extension-id.txt`, `politica/ExtensionSettings.json` y `politica/ExtensionInstallForcelist.txt` a `docs/ti/`, luego haz commit y push a `main`. GitHub Pages actualiza el sitio con el nuevo contenido.
+
+### Alojamiento alternativo interno
+
+También puede alojarse en un servidor HTTPS interno (IIS, Apache, Nginx, blob/static hosting interno, etc.) accesible por los equipos gestionados. En ese caso, regenera el CRX con la URL base interna:
 
 ```
 https://<host>/<ruta>/update.xml
