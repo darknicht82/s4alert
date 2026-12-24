@@ -15,6 +15,7 @@ Si tu equipo es corporativo y TI gestiona políticas de Chrome, pide el desplieg
 - Sesión activa en `https://portaldesolicitudes.utel.edu.mx/requests`.
 - Descarga S4Alert **solo** desde el enlace oficial de Releases:
   `https://github.com/darknicht82/s4alert/releases/latest`
+- Si el enlace de Releases no está disponible para ti (por ejemplo, porque el repositorio es privado), solicita el ZIP por el canal interno de tu organización o pide la instalación administrada por TI.
 - No hace falta instalar Node, npm ni ningún programa adicional.
 
 ## Instalación manual paso a paso
